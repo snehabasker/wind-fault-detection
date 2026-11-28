@@ -80,7 +80,7 @@ def test_training_mask_drops_abnormal_status_and_dead_power_and_prediction():
     assert m[:1000].mean() > 0.95
 
 
-def test_residuals_are_unit_scale_on_calibration_and_large_on_drift():
+def test_residuals_are_unit_scale_on_calibration_and_large_on_drift(farm_dir):
     df = synthetic()
     nbm = wind.fit_nbm(df, wind.FARMS["B"])
     z_cal = nbm.z.loc[nbm.calib, "sensor_51_avg"]
@@ -90,7 +90,7 @@ def test_residuals_are_unit_scale_on_calibration_and_large_on_drift():
     assert nbm.z["sensor_34_avg"].iloc[EVENT[1] - 200:EVENT[1]].abs().mean() < 1.5
 
 
-def test_prediction_status_is_never_an_input():
+def test_prediction_status_is_never_an_input(farm_dir):
     df = synthetic()
     df2 = df.copy()
     df2.loc[df2.train_test == "prediction", "status_type_id"] = 4
@@ -112,7 +112,7 @@ def test_end_to_end_detects_planted_fault_and_names_the_sensor(farm_dir):
     assert fault["alarm_raised"] and 0 < fault["lead_time_days"] < 6
 
 
-def test_no_drift_no_alarm_event():
+def test_no_drift_no_alarm_event(farm_dir):
     df = synthetic(3, drift=0.0)
     farm = wind.FARMS["B"]
     nbm = wind.fit_nbm(df, farm)
