@@ -1,0 +1,469 @@
+{
+  "dataset": "CARE to Compare v6 (Fraunhofer IEE, CC BY-SA 4.0), doi:10.5281/zenodo.15846963",
+  "protocol": "design and hyper-parameters chosen on farm A, frozen, applied to farm B",
+  "selected": {
+    "smoothing_rows": 36,
+    "smoothing_hours": 6.0,
+    "threshold_quantile": 0.99
+  },
+  "farms": {
+    "A": {
+      "role": "dev (tuning)",
+      "evaluation_rows": "all prediction rows (status labels leak the fault window, see docs)",
+      "n_anomaly_events": 12,
+      "n_normal_events": 10,
+      "scores": {
+        "hybrid nbm+iforest (ours)": {
+          "care": 0.653,
+          "case": "weighted average",
+          "coverage_f05": 0.4472,
+          "earliness_ws": 0.1799,
+          "reliability_ef05": 0.8333,
+          "accuracy_normal": 0.9024,
+          "events_detected": "6/12",
+          "false_alarm_events": "0/10"
+        },
+        "nbm alone (ours)": {
+          "care": 0.5834,
+          "case": "weighted average",
+          "coverage_f05": 0.185,
+          "earliness_ws": 0.0451,
+          "reliability_ef05": 0.7143,
+          "accuracy_normal": 0.9864,
+          "events_detected": "4/12",
+          "false_alarm_events": "0/10"
+        },
+        "isolation_forest (paper baseline)": {
+          "care": 0.6407,
+          "case": "weighted average",
+          "coverage_f05": 0.4332,
+          "earliness_ws": 0.1618,
+          "reliability_ef05": 0.7812,
+          "accuracy_normal": 0.9137,
+          "events_detected": "5/12",
+          "false_alarm_events": "0/10"
+        },
+        "random": {
+          "care": 0.4997,
+          "case": "accuracy below 0.5",
+          "coverage_f05": 0.6572,
+          "earliness_ws": 0.4978,
+          "reliability_ef05": 0.4545,
+          "accuracy_normal": 0.4997,
+          "events_detected": "4/12",
+          "false_alarm_events": "4/10"
+        },
+        "all_normal": {
+          "care": 0.0,
+          "case": "nothing flagged",
+          "coverage_f05": 0.0,
+          "earliness_ws": 0.0,
+          "reliability_ef05": 0.0,
+          "accuracy_normal": 1.0,
+          "events_detected": "0/12",
+          "false_alarm_events": "0/10"
+        },
+        "all_anomaly": {
+          "care": 0.0,
+          "case": "accuracy below 0.5",
+          "coverage_f05": 0.7621,
+          "earliness_ws": 1.0,
+          "reliability_ef05": 0.6,
+          "accuracy_normal": 0.0,
+          "events_detected": "12/12",
+          "false_alarm_events": "10/10"
+        }
+      },
+      "faults": [
+        {
+          "event_id": 0,
+          "failure": "Generator bearing failure",
+          "anomaly_window_days": 14.0,
+          "alarm_raised": true,
+          "lead_time_days": -0.5,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_21_avg",
+            "description": "Temperature measured by the IGBT-driver on the grid side inverter",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 10,
+          "failure": "Gearbox failure",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": true,
+          "lead_time_days": 6.0,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_8_avg",
+            "description": "Temperature in the choke coils on the VCS-section",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 22,
+          "failure": "Hydraulic group",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_11_avg",
+            "description": "Temperature in gearbox bearing on high speed shaft",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 26,
+          "failure": "Hydraulic group",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_15_avg",
+            "description": "Temperature inside generator in stator windings phase 1",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 40,
+          "failure": "Generator bearing failure",
+          "anomaly_window_days": 31.5,
+          "alarm_raised": true,
+          "lead_time_days": 29.1,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_14_avg",
+            "description": "Temperature in generator bearing 1 (Non-Drive End)",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 42,
+          "failure": "Hydraulic group",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": true,
+          "lead_time_days": 0.3,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_16_avg",
+            "description": "Temperature inside generator in stator windings phase 2",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 45,
+          "failure": "Hydraulic group",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": true,
+          "lead_time_days": 6.4,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_41_avg",
+            "description": "Temperature oil in hydraulic group",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 51,
+          "failure": "Gearbox bearings damaged",
+          "anomaly_window_days": 11.6,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": null
+        },
+        {
+          "event_id": 68,
+          "failure": "Transformer failure",
+          "anomaly_window_days": 14.0,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_11_avg",
+            "description": "Temperature in gearbox bearing on high speed shaft",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 72,
+          "failure": "Gearbox failure",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": null
+        },
+        {
+          "event_id": 73,
+          "failure": "Hydraulic group",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": true,
+          "lead_time_days": 0.3,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_11_avg",
+            "description": "Temperature in gearbox bearing on high speed shaft",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 84,
+          "failure": "Hydraulic group",
+          "anomaly_window_days": 7.0,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_15_avg",
+            "description": "Temperature inside generator in stator windings phase 1",
+            "direction": "hot"
+          }
+        }
+      ]
+    },
+    "B": {
+      "role": "held-out test",
+      "evaluation_rows": "normal-status rows (official)",
+      "n_anomaly_events": 6,
+      "n_normal_events": 9,
+      "scores": {
+        "hybrid nbm+iforest (ours)": {
+          "care": 0.5813,
+          "case": "weighted average",
+          "coverage_f05": 0.4,
+          "earliness_ws": 0.1319,
+          "reliability_ef05": 0.6579,
+          "accuracy_normal": 0.8583,
+          "events_detected": "5/6",
+          "false_alarm_events": "3/9"
+        },
+        "nbm alone (ours)": {
+          "care": 0.528,
+          "case": "weighted average",
+          "coverage_f05": 0.0777,
+          "earliness_ws": 0.018,
+          "reliability_ef05": 0.5769,
+          "accuracy_normal": 0.9838,
+          "events_detected": "3/6",
+          "false_alarm_events": "2/9"
+        },
+        "isolation_forest (paper baseline)": {
+          "care": 0.5835,
+          "case": "weighted average",
+          "coverage_f05": 0.3768,
+          "earliness_ws": 0.1189,
+          "reliability_ef05": 0.6818,
+          "accuracy_normal": 0.87,
+          "events_detected": "3/6",
+          "false_alarm_events": "1/9"
+        },
+        "random": {
+          "care": 0.5542,
+          "case": "weighted average",
+          "coverage_f05": 0.766,
+          "earliness_ws": 0.4973,
+          "reliability_ef05": 0.5,
+          "accuracy_normal": 0.5039,
+          "events_detected": "3/6",
+          "false_alarm_events": "3/9"
+        },
+        "all_normal": {
+          "care": 0.0,
+          "case": "nothing flagged",
+          "coverage_f05": 0.0,
+          "earliness_ws": 0.0,
+          "reliability_ef05": 0.0,
+          "accuracy_normal": 1.0,
+          "events_detected": "0/6",
+          "false_alarm_events": "0/9"
+        },
+        "all_anomaly": {
+          "care": 0.0,
+          "case": "accuracy below 0.5",
+          "coverage_f05": 0.9081,
+          "earliness_ws": 1.0,
+          "reliability_ef05": 0.4545,
+          "accuracy_normal": 0.0,
+          "events_detected": "6/6",
+          "false_alarm_events": "9/9"
+        }
+      },
+      "faults": [
+        {
+          "event_id": 7,
+          "failure": "high temperature in transformer cell",
+          "anomaly_window_days": 31.0,
+          "alarm_raised": true,
+          "lead_time_days": 11.8,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_53_avg",
+            "description": "Slip ring temperature Generator",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 19,
+          "failure": "high temperature in transformer cell",
+          "anomaly_window_days": 20.0,
+          "alarm_raised": false,
+          "lead_time_days": null,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_32_avg",
+            "description": "Generator bearing temperature 1",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 27,
+          "failure": "Turbine is stopped due to a main bearing damage",
+          "anomaly_window_days": 61.0,
+          "alarm_raised": true,
+          "lead_time_days": 35.0,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_45_avg",
+            "description": "Transformer L3 (mid-voltage) temperature",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 34,
+          "failure": "high temperature in transformer cell",
+          "anomaly_window_days": 22.0,
+          "alarm_raised": true,
+          "lead_time_days": -0.7,
+          "nbm_alarm_alone": true,
+          "top_sensor": {
+            "sensor": "sensor_47_avg",
+            "description": "Transformer cell temperature",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 53,
+          "failure": "Rotor Bearing 2 - Damage",
+          "anomaly_window_days": 42.0,
+          "alarm_raised": true,
+          "lead_time_days": 35.8,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_53_avg",
+            "description": "Slip ring temperature Generator",
+            "direction": "hot"
+          }
+        },
+        {
+          "event_id": 77,
+          "failure": "Turbine is in standstill since 01.08 due to rotorbearing damage.",
+          "anomaly_window_days": 60.0,
+          "alarm_raised": true,
+          "lead_time_days": 28.7,
+          "nbm_alarm_alone": false,
+          "top_sensor": {
+            "sensor": "sensor_53_avg",
+            "description": "Slip ring temperature Generator",
+            "direction": "hot"
+          }
+        }
+      ]
+    }
+  },
+  "dev_grid": {
+    "w6_q0.99": {
+      "care": 0.6517,
+      "case": "weighted average",
+      "coverage_f05": 0.4451,
+      "earliness_ws": 0.1717,
+      "reliability_ef05": 0.8333,
+      "accuracy_normal": 0.9042,
+      "events_detected": "6/12",
+      "false_alarm_events": "0/10"
+    },
+    "w6_q0.995": {
+      "care": 0.6516,
+      "case": "weighted average",
+      "coverage_f05": 0.4397,
+      "earliness_ws": 0.1663,
+      "reliability_ef05": 0.8333,
+      "accuracy_normal": 0.9094,
+      "events_detected": "6/12",
+      "false_alarm_events": "0/10"
+    },
+    "w6_q0.999": {
+      "care": 0.6517,
+      "case": "weighted average",
+      "coverage_f05": 0.4363,
+      "earliness_ws": 0.1638,
+      "reliability_ef05": 0.8333,
+      "accuracy_normal": 0.9125,
+      "events_detected": "6/12",
+      "false_alarm_events": "0/10"
+    },
+    "w36_q0.99": {
+      "care": 0.653,
+      "case": "weighted average",
+      "coverage_f05": 0.4472,
+      "earliness_ws": 0.1799,
+      "reliability_ef05": 0.8333,
+      "accuracy_normal": 0.9024,
+      "events_detected": "6/12",
+      "false_alarm_events": "0/10"
+    },
+    "w36_q0.995": {
+      "care": 0.6525,
+      "case": "weighted average",
+      "coverage_f05": 0.4439,
+      "earliness_ws": 0.1745,
+      "reliability_ef05": 0.8333,
+      "accuracy_normal": 0.9053,
+      "events_detected": "6/12",
+      "false_alarm_events": "0/10"
+    },
+    "w36_q0.999": {
+      "care": 0.652,
+      "case": "weighted average",
+      "coverage_f05": 0.4384,
+      "earliness_ws": 0.1663,
+      "reliability_ef05": 0.8333,
+      "accuracy_normal": 0.9111,
+      "events_detected": "6/12",
+      "false_alarm_events": "0/10"
+    },
+    "w144_q0.99": {
+      "care": 0.6479,
+      "case": "weighted average",
+      "coverage_f05": 0.4697,
+      "earliness_ws": 0.2098,
+      "reliability_ef05": 0.75,
+      "accuracy_normal": 0.9049,
+      "events_detected": "6/12",
+      "false_alarm_events": "1/10"
+    },
+    "w144_q0.995": {
+      "care": 0.6463,
+      "case": "weighted average",
+      "coverage_f05": 0.463,
+      "earliness_ws": 0.2032,
+      "reliability_ef05": 0.75,
+      "accuracy_normal": 0.9076,
+      "events_detected": "6/12",
+      "false_alarm_events": "1/10"
+    },
+    "w144_q0.999": {
+      "care": 0.6457,
+      "case": "weighted average",
+      "coverage_f05": 0.4608,
+      "earliness_ws": 0.2001,
+      "reliability_ef05": 0.75,
+      "accuracy_normal": 0.9089,
+      "events_detected": "6/12",
+      "false_alarm_events": "1/10"
+    }
+  }
+}
