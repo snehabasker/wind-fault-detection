@@ -142,9 +142,11 @@ class NBMResult:
 def nbm_model():
     """Additive spline model: smooth non-linear response to each driver, all sensors at once.
 
-    Chosen over gradient boosting (tried first): ~80x faster for a multi-output
-    fit and it extrapolates gently instead of flat, which suits a model whose
-    job is to say what 'normal' temperature is in conditions seen in training.
+    Chosen over gradient boosting (tried first): ~80x faster, because one ridge
+    solve fits all sensors at once, and each driver's effect is a smooth curve
+    that can be inspected. Like trees, it is flat outside the training range
+    (SplineTransformer's default extrapolation='constant'), so conditions never
+    seen in a turbine's normal year are not modelled well.
     """
     return make_pipeline(StandardScaler(), SplineTransformer(n_knots=8, degree=3), Ridge(alpha=1.0))
 
